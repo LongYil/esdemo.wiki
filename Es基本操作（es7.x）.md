@@ -1,31 +1,31 @@
 ​
-1.使用docker启动一个es
+## 1.使用docker启动一个es
 
 `docker run -d --name elasticsearch  -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:7.17.2`
 
-2.浏览器输入ip:9200访问
+## 2.浏览器输入ip:9200访问
 
 
-3.基本操作
+## 3.基本操作
 url: ip:9200
 
-3.1 创建索引
+### 3.1 创建索引
 PUT  url/索引名
 
 例：url/shopping
-3.2 查看索引信息
+### 3.2 查看索引信息
 GET  url/索引名
 
 例：url/shopping
-3.3 查看全部索引
+### 3.3 查看全部索引
 GET  url/_cat/indices?v
 
 例：url/_cat/indices?v
-3.4 删除索引
+### 3.4 删除索引
 DELETE url/索引名
 
 例：url/shopping
-3.5 创建文档
+### 3.5 创建文档
 POST /索引名/_doc
 
 或
@@ -47,7 +47,7 @@ POST /索引名/_create/id
 参数以json格式放body里
 
 
- 3.6 查询文档
+### 3.6 查询文档
 3.6.1 根据id查询
 GET 索引名/_doc/文档id
 
@@ -69,7 +69,7 @@ GET 索引名/_search
 }`
 
 
-3.7 更新文档
+### 3.7 更新文档
 3.7.1 全量更新（相当于先删除，后创建，只是id没变）
 POST/PUT 索引名/_doc/id
 参数放请求体 {}
@@ -92,11 +92,11 @@ POST 索引名/_update/id
     }
 }`
 
-3.8 删除文档
+### 3.8 删除文档
 DELETE 索引名/_doc/id
 
 例： shopping/_doc/1056
-3.9 条件查询
+### 3.9 条件查询
 3.9.1 普通条件查询
 GET 索引名/_search?q=key:value
 
@@ -105,7 +105,7 @@ GET 索引名/_search?q=key:value
 将查询参数放在请求体里
 
 
- 3.10 分页查询
+### 3.10 分页查询
 GET 索引名/_search
 
 参数：
@@ -123,7 +123,7 @@ from：表示第几条记录
 size：表示每页多少记录
 
 from=(页码-1)*size
-3.11 指定要查询的字段
+### 3.11 指定要查询的字段
 GET /索引名/_search
 
 `{
@@ -137,7 +137,7 @@ GET /索引名/_search
 }`
 
 通过 _source 指定只查询 title 字段
-3.12 对查询结果进行排序
+### 3.12 对查询结果进行排序
 注意：如果排序时使用了分页查询，则是先排序，后分页。
 
 GET /索引名/_search
@@ -160,7 +160,7 @@ GET /索引名/_search
 sort表示要对查询结果进行排序
 price表示要排序的字段
 order指定排序方式，升序还是降序
-3.13 多条件查询
+### 3.13 多条件查询
 GET 索引名/_search
 
 例： 查询category为华为的所有文档 must理解为：并且、同时成立
@@ -265,7 +265,7 @@ GET shopping/_search
     }
 }`
 
-3.14 match、match_phrase
+### 3.14 match、match_phrase
 match：分词搜索，会把查询关键词先进行分词，然后进行搜索
 
 例：下面的查询会把category含有小或含有华的都查出来
@@ -291,7 +291,7 @@ GET /shoppting/_search
     }
 }`
 
-3.15 对查询结果的某些字段进行高亮显示(highlight)
+### 3.15 对查询结果的某些字段进行高亮显示(highlight)
 使用highlight对查询结果的某些字段进行高亮显示
 GET /shoppting/_search
 
@@ -308,7 +308,7 @@ GET /shoppting/_search
     }
 }`
 
-3.16 聚合查询(aggs)
+### 3.16 聚合查询(aggs)
 aggregations：聚合
 
 significant：重要
@@ -371,7 +371,7 @@ GET /shopping/_search
 }`
 
 
- 3.17 映射（_mapping）
+### 3.17 映射（_mapping）
 映射类似与MySQL中的表设计，包括约束指定字段的类型(text、keyword等)。text类型的字段支持分词，keyword类型的字段不支持分词、必须完全匹配。
 
 keyword类型的字段才支持聚合查询(例如：分组)
@@ -401,14 +401,14 @@ GET /user/_mapping
     }
 }`
 
-3.18 分片
+### 3.18 分片
 分片类似MySQL中的分表，创建索引时，默认3个分片，这个分片数量是可以修改的。
 
 PUT 索引名/_settings
 {
     "number_of_replicas":2
 }
-3.19 文档分析
+### 3.19 文档分析
 analyzer常见值
 
 standard：标准分词器
